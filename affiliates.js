@@ -31,9 +31,9 @@ const AFFILIATES = {
   },
   draftSoftware: {
     name: "Fantasy Draft Tools",
-    description: "Draft software to help you track picks and plan your draft board.",
+    description: "Excel-based draft software for auction and snake drafts, with projections that include holds.",
     button: "See the software",
-    affiliateUrl: "", // <-- paste your Fantasy Draft Tools affiliate link here
+    affiliateUrl: "https://www.e-junkie.com/ecom/gb.php?cl=116394&c=ib&aff=438336", // <-- paste your Fantasy Draft Tools affiliate link here
     fallbackUrl: "https://www.fantasydrafttools.com/",
     disclosure: ""
   },
