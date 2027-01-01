@@ -20,11 +20,15 @@
   <a href="holds.html">Holds</a>
   <a href="upcoming.html" class="active">Up-and-Coming</a>
   <a href="tips.html">Fantasy Tips</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
 </nav>
 <main>
   <h2>Up-and-Coming Relievers</h2>
   <p style="color:var(--muted);">Young arms, high-leverage setup men, and potential closer candidates to stash for holds or future saves (2027–2028).</p>
   <div class="cards" id="upcomingCards"></div>
+  <!-- Affiliate slots: edit links in affiliates.js -->
+  <div data-affiliates="research,draftTools" data-title="More Research for Your Watch List"></div>
 </main>
 <footer>
   Built for fantasy purposes • Data is a snapshot and subject to change • Not affiliated with MLB
@@ -62,5 +66,6 @@ function renderUpcoming() {
 
 renderUpcoming();
 </script>
+<script src="affiliates.js"></script>
 </body>
 </html>
