@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holds | MLB Closer & Reliever Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚾ MLB Closer & Reliever Tracker</h1>
+  <p>Fantasy Baseball Depth Charts for 2027 & Early 2028 Looks</p>
+</header>
+<div class="disclaimer">
+  Snapshot as of January 1, 2027 • Based on Closer Monkey, FanGraphs, RotoBaller & other reports • Roles are fluid in the offseason — check spring training for updates
+</div>
+<nav>
+  <a href="index.html">Depth Charts</a>
+  <a href="closers.html">Elite Closers</a>
+  <a href="holds.html" class="active">Holds</a>
+  <a href="upcoming.html">Up-and-Coming</a>
+  <a href="tips.html">Fantasy Tips</a>
+</nav>
+<main>
+  <h2>Top Holds Candidates</h2>
+  <p style="color:var(--muted);">Primary setup men and high-leverage relievers expected to accumulate holds. Especially valuable in SV+HLD or pure holds leagues. These are often better values than pure closers.</p>
+  <div class="search-bar">
+    <input type="text" id="holdsSearch" placeholder="Search holds candidates..." oninput="filterHolds()">
+  </div>
+  <div style="overflow-x:auto;">
+    <table id="holdsTable">
+      <thead>
+        <tr>
+          <th>Pitcher</th>
+          <th>Team</th>
+          <th>Role</th>
+          <th>Fantasy Notes</th>
+        </tr>
+      </thead>
+      <tbody id="holdsBody"></tbody>
+    </table>
+  </div>
+</main>
+<footer>
+  Built for fantasy purposes • Data is a snapshot and subject to change • Not affiliated with MLB
+</footer>
+<script>
+const holdsData = [
+  { name: "Bradgley Rodriguez", team: "SD", role: "Primary setup", notes: "Elite changeup, high-leverage behind Miller, excellent holds volume expected" },
+  { name: "Adrian Morejon", team: "TOR", role: "High-leverage partner", notes: "Big contract, elite stuff, can vulture saves or rack up holds" },
+  { name: "Garrett Whitlock", team: "BOS", role: "Primary setup", notes: "High-quality arm behind Chapman, strong holds candidate" },
+  { name: "Hunter Gaddis", team: "CLE", role: "Setup", notes: "Reliable in one of the better bullpens" },
+  { name: "Erik Sabrowski", team: "CLE", role: "Setup", notes: "Strong skills in Guardians' deep pen" },
+  { name: "Drew Sommers", team: "DET", role: "Fireman / high leverage", notes: "Nasty stuff, multi-inning potential, high holds upside" },
+  { name: "Luke Weaver", team: "PIT", role: "Primary setup", notes: "Holds machine behind Montgomery" },
+  { name: "Bryan Abreu", team: "SD", role: "Setup", notes: "Experienced high-leverage arm in strong pen" },
+  { name: "Tanner Scott", team: "LAD", role: "Setup / co-closer", notes: "Lefty with closer experience, high-leverage role" },
+  { name: "Abner Uribe", team: "MIL", role: "Setup", notes: "Power arm, strong holds if Megill stays healthy" },
+  { name: "Aaron Ashby", team: "MIL", role: "Setup", notes: "Multi-inning potential, solid holds candidate" },
+  { name: "Dedniel Núñez", team: "NYM", role: "Setup", notes: "High strikeout upside behind Williams" },
+  { name: "Alex Vesia", team: "NYM", role: "Setup", notes: "Reliable lefty in high leverage" },
+  { name: "Yohan Ramírez", team: "PIT", role: "High leverage", notes: "Solid holds option in Pirates pen" },
+  { name: "Gabe Speier", team: "SEA", role: "Setup", notes: "Behind Muñoz, steady holds producer" },
+  { name: "Jonathan Loáisiga", team: "NYY", role: "Setup", notes: "Experienced high-leverage behind Bednar" },
+  { name: "Evan Phillips", team: "ATL", role: "Setup", notes: "Strong arm in linear bullpen" },
+  { name: "Dylan Lee", team: "ATL", role: "Setup", notes: "Lefty holds candidate behind Suarez" },
+  { name: "Robert Garcia", team: "TEX", role: "Setup", notes: "Behind Latz, solid holds potential" },
+  { name: "Chase Silseth", team: "TEX", role: "Setup", notes: "High-leverage option in Rangers pen" }
+];
+
+function renderHolds(data = holdsData) {
+  const tbody = document.getElementById('holdsBody');
+  tbody.innerHTML = data.map(row => `
+    <tr>
+      <td><strong>${row.name}</strong></td>
+      <td>${row.team}</td>
+      <td>${row.role}</td>
+      <td style="color:var(--muted);">${row.notes}</td>
+    </tr>
+  `).join('');
+}
+
+function filterHolds() {
+  const q = document.getElementById('holdsSearch').value.toLowerCase();
+  const filtered = holdsData.filter(r =>
+    r.name.toLowerCase().includes(q) ||
+    r.team.toLowerCase().includes(q) ||
+    r.role.toLowerCase().includes(q) ||
+    r.notes.toLowerCase().includes(q)
+  );
+  renderHolds(filtered);
+}
+
+renderHolds();
+</script>
+</body>
+</html>

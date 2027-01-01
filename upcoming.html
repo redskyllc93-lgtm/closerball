@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Up-and-Coming | MLB Closer & Reliever Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚾ MLB Closer & Reliever Tracker</h1>
+  <p>Fantasy Baseball Depth Charts for 2027 & Early 2028 Looks</p>
+</header>
+<div class="disclaimer">
+  Snapshot as of January 1, 2027 • Based on Closer Monkey, FanGraphs, RotoBaller & other reports • Roles are fluid in the offseason — check spring training for updates
+</div>
+<nav>
+  <a href="index.html">Depth Charts</a>
+  <a href="closers.html">Elite Closers</a>
+  <a href="holds.html">Holds</a>
+  <a href="upcoming.html" class="active">Up-and-Coming</a>
+  <a href="tips.html">Fantasy Tips</a>
+</nav>
+<main>
+  <h2>Up-and-Coming Relievers</h2>
+  <p style="color:var(--muted);">Young arms, high-leverage setup men, and potential closer candidates to stash for holds or future saves (2027–2028).</p>
+  <div class="cards" id="upcomingCards"></div>
+</main>
+<footer>
+  Built for fantasy purposes • Data is a snapshot and subject to change • Not affiliated with MLB
+</footer>
+<script>
+const upcoming = [
+  { name: "Bradgley Rodriguez", team: "SD", role: "Setup behind Miller", note: "Elite changeup, high holds upside, future closer candidate" },
+  { name: "Adrian Morejon", team: "TOR", role: "High-leverage partner to Varland", note: "Big contract, could vulture saves or close if needed" },
+  { name: "Drew Sommers", team: "DET", role: "Fireman / high leverage", note: "Nasty stuff, breakout candidate for holds or saves" },
+  { name: "Michael Petersen", team: "MIA", role: "Closer candidate", note: "Strong 2026, open role after Fairbanks departure" },
+  { name: "Daniel Espino", team: "CLE", role: "Long relief / future closer", note: "99-mph heater, huge upside if used in relief" },
+  { name: "Garrett Whitlock", team: "BOS", role: "Primary setup", note: "High-quality arm behind Chapman" },
+  { name: "Abner Uribe", team: "MIL", role: "Setup", note: "Power arm, closer if Megill falters" },
+  { name: "Luke Weaver", team: "PIT", role: "Setup", note: "Holds machine behind Montgomery" },
+  { name: "Bryan Abreu", team: "SD", role: "Setup", note: "Experienced high-leverage" },
+  { name: "Tanner Scott", team: "LAD", role: "Setup / co-closer", note: "Lefty with closer experience" },
+  { name: "Erik Sabrowski", team: "CLE", role: "Setup", note: "Part of strong Guardians pen" },
+  { name: "Dedniel Núñez", team: "NYM", role: "Setup", note: "High strikeout potential" },
+  { name: "Hunter Gaddis", team: "CLE", role: "Setup", note: "Reliable behind Smith" },
+  { name: "Yohan Ramírez", team: "PIT", role: "Middle/high leverage", note: "Solid holds candidate" },
+  { name: "Grant Wolfram", team: "BAL", role: "Middle relief", note: "Groundball specialist with upside" }
+];
+
+function renderUpcoming() {
+  const container = document.getElementById('upcomingCards');
+  container.innerHTML = upcoming.map(p => `
+    <div class="card">
+      <div class="team">${p.team}</div>
+      <h3>${p.name}</h3>
+      <p><strong>Role:</strong> ${p.role}</p>
+      <p>${p.note}</p>
+    </div>
+  `).join('');
+}
+
+renderUpcoming();
+</script>
+</body>
+</html>

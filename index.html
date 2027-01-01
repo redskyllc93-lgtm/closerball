@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depth Charts | MLB Closer & Reliever Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚾ MLB Closer & Reliever Tracker</h1>
+  <p>Fantasy Baseball Depth Charts for 2027 & Early 2028 Looks</p>
+</header>
+<div class="disclaimer">
+  Snapshot as of January 1, 2027 • Based on Closer Monkey, FanGraphs, RotoBaller & other reports • Roles are fluid in the offseason — check spring training for updates
+</div>
+<nav>
+  <a href="index.html" class="active">Depth Charts</a>
+  <a href="closers.html">Elite Closers</a>
+  <a href="holds.html">Holds</a>
+  <a href="upcoming.html">Up-and-Coming</a>
+  <a href="tips.html">Fantasy Tips</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main>
+  <div class="ad-placeholder">
+    <strong>Ad Space</strong><br>
+    (Placeholder for Google AdSense or affiliate banners)
+  </div>
+  <h2>Team Bullpen Depth Charts</h2>
+  <p style="color:var(--muted); margin-top:-0.5rem;">Projected roles entering 2027. * = closer-by-committee. Tendency indicates usage style.</p>
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Search team or pitcher..." oninput="filterTable()">
+  </div>
+  <div style="overflow-x:auto;">
+    <table id="depthTable">
+      <thead>
+        <tr>
+          <th>Team</th>
+          <th>Closer</th>
+          <th>1st in Line</th>
+          <th>2nd in Line</th>
+          <th>Tendency</th>
+        </tr>
+      </thead>
+      <tbody id="depthBody"></tbody>
+    </table>
+  </div>
+</main>
+<footer>
+  Built for fantasy purposes • Data is a snapshot and subject to change • Not affiliated with MLB
+</footer>
+<script>
+const depthData = [
+  { team: "BAL", league: "AL", closer: "Ryan Helsley", first: "Félix Bautista", second: "Rico Garcia", tendency: "Shared Saves", committee: false },
+  { team: "BOS", league: "AL", closer: "Aroldis Chapman", first: "Garrett Whitlock", second: "Erik Miller", tendency: "Mostly Linear", committee: false },
+  { team: "NYY", league: "AL", closer: "David Bednar", first: "Jonathan Loáisiga", second: "Brent Headrick", tendency: "Mostly Linear", committee: false },
+  { team: "TB", league: "AL", closer: "Bryan Baker", first: "Tyler Wells", second: "Cam Booser", tendency: "Mostly Linear", committee: false },
+  { team: "TOR", league: "AL", closer: "Louis Varland", first: "Adrian Morejon", second: "Tyler Rogers", tendency: "Mostly Linear", committee: false },
+  { team: "CHW", league: "AL", closer: "Hagen Smith*", first: "Jordan Hicks*", second: "Bryan Hudson*", tendency: "In Flux", committee: true },
+  { team: "CLE", league: "AL", closer: "Cade Smith", first: "Hunter Gaddis", second: "Erik Sabrowski", tendency: "Linear", committee: false },
+  { team: "DET", league: "AL", closer: "Emilio Pagán", first: "Drew Sommers", second: "Will Vest", tendency: "Preferred Share", committee: false },
+  { team: "KC", league: "AL", closer: "Steven Cruz", first: "Lucas Erceg", second: "Jose A. Ferrer", tendency: "Preferred Share", committee: false },
+  { team: "MIN", league: "AL", closer: "Jeff Hoffman", first: "Kevin Ginkel", second: "Steven Okert", tendency: "Preferred Share", committee: false },
+  { team: "ATH", league: "AL", closer: "Hogan Harris*", first: "Elvis Alvarado*", second: "Scott Blewett", tendency: "Shared Saves", committee: true },
+  { team: "HOU", league: "AL", closer: "Josh Hader", first: "A.J. Blubaugh", second: "Miguel Ullola", tendency: "Mostly Linear", committee: false },
+  { team: "LAA", league: "AL", closer: "Ben Joyce", first: "Ryan Watson", second: "Sam Bachman", tendency: "Preferred Share", committee: false },
+  { team: "SEA", league: "AL", closer: "Andrés Muñoz", first: "Gabe Speier", second: "Seranthony Domínguez", tendency: "Mostly Linear", committee: false },
+  { team: "TEX", league: "AL", closer: "Jacob Latz", first: "Chase Silseth", second: "Robert Garcia", tendency: "Mostly Linear", committee: false },
+  { team: "ATL", league: "NL", closer: "Robert Suarez", first: "Evan Phillips", second: "Dylan Lee", tendency: "Linear", committee: false },
+  { team: "MIA", league: "NL", closer: "Ronny Henriquez*", first: "Michael Petersen*", second: "Calvin Faucher*", tendency: "Fluid", committee: true },
+  { team: "NYM", league: "NL", closer: "Devin Williams", first: "Dedniel Núñez", second: "Alex Vesia", tendency: "Mostly Linear", committee: false },
+  { team: "PHI", league: "NL", closer: "Jhoan Duran", first: "Jonathan Bowlan", second: "Alex McFarlane", tendency: "Mostly Linear", committee: false },
+  { team: "WAS", league: "NL", closer: "A.J. Puk*", first: "Orlando Ribalta*", second: "Taylor Hearn*", tendency: "Fluid", committee: true },
+  { team: "CHC", league: "NL", closer: "Daniel Palencia", first: "Ryan Zeferjahn", second: "Shelby Miller", tendency: "Mostly Linear", committee: false },
+  { team: "CIN", league: "NL", closer: "Tejay Antone*", first: "Tony Santillan*", second: "Graham Ashcraft*", tendency: "In Flux", committee: true },
+  { team: "MIL", league: "NL", closer: "Trevor Megill", first: "Aaron Ashby", second: "Abner Uribe", tendency: "Mostly Linear", committee: false },
+  { team: "PIT", league: "NL", closer: "Mason Montgomery", first: "Luke Weaver", second: "Yohan Ramírez", tendency: "Preferred Share", committee: false },
+  { team: "STL", league: "NL", closer: "Pete Fairbanks*", first: "Riley O’Brien*", second: "Luis Gastelum", tendency: "Shared Saves", committee: true },
+  { team: "ARI", league: "NL", closer: "Justin Martinez*", first: "Brandyn Garcia*", second: "Juan Morillo", tendency: "Shared Saves", committee: true },
+  { team: "COL", league: "NL", closer: "Jaden Hill*", first: "Brennan Bernardino*", second: "Juan Mejia", tendency: "Shared Saves", committee: true },
+  { team: "LAD", league: "NL", closer: "Edwin Díaz", first: "Tanner Scott", second: "Edgardo Henriquez", tendency: "Preferred Share", committee: false },
+  { team: "SD", league: "NL", closer: "Mason Miller", first: "Bryan Abreu", second: "Bradgley Rodriguez", tendency: "Linear", committee: false },
+  { team: "SF", league: "NL", closer: "Kenley Jansen", first: "Camilo Doval", second: "Randy Rodríguez", tendency: "Mostly Linear", committee: false }
+];
+
+function renderDepth(data = depthData) {
+  const tbody = document.getElementById('depthBody');
+  tbody.innerHTML = data.map(row => `
+    <tr>
+      <td><strong>${row.team}</strong> <span style="color:var(--muted);font-size:0.75rem;">${row.league}</span></td>
+      <td>${row.closer}${row.committee ? ' <span class="badge badge-committee">Committee</span>' : ''}</td>
+      <td>${row.first}</td>
+      <td>${row.second}</td>
+      <td><span class="badge ${getTendencyClass(row.tendency)}">${row.tendency}</span></td>
+    </tr>
+  `).join('');
+}
+
+function getTendencyClass(t) {
+  if (t.includes('Linear')) return 'badge-linear';
+  if (t.includes('Shared') || t.includes('Fluid') || t.includes('Flux')) return 'badge-shared';
+  return '';
+}
+
+function filterTable() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const filtered = depthData.filter(r =>
+    r.team.toLowerCase().includes(q) ||
+    r.closer.toLowerCase().includes(q) ||
+    r.first.toLowerCase().includes(q) ||
+    r.second.toLowerCase().includes(q)
+  );
+  renderDepth(filtered);
+}
+
+renderDepth();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Closers | MLB Closer & Reliever Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚾ MLB Closer & Reliever Tracker</h1>
+  <p>Fantasy Baseball Depth Charts for 2027 & Early 2028 Looks</p>
+</header>
+<div class="disclaimer">
+  Snapshot as of January 1, 2027 • Based on Closer Monkey, FanGraphs, RotoBaller & other reports • Roles are fluid in the offseason — check spring training for updates
+</div>
+<nav>
+  <a href="index.html">Depth Charts</a>
+  <a href="closers.html" class="active">Elite Closers</a>
+  <a href="holds.html">Holds</a>
+  <a href="upcoming.html">Up-and-Coming</a>
+  <a href="tips.html">Fantasy Tips</a>
+</nav>
+<main>
+  <h2>Top Closers for 2027 Fantasy</h2>
+  <p style="color:var(--muted);">Consensus early rankings based on role security, stuff, and 2026 performance. Prioritize the top tier for pure saves.</p>
+  <ol class="rank-list" id="rankList"></ol>
+</main>
+<footer>
+  Built for fantasy purposes • Data is a snapshot and subject to change • Not affiliated with MLB
+</footer>
+<script>
+const rankings = [
+  { rank: 1, name: "Mason Miller", team: "SD", note: "Elite stuff, locked-in closer, massive Ks" },
+  { rank: 2, name: "Cade Smith", team: "CLE", note: "Consistent high-K volume, secure role" },
+  { rank: 3, name: "Jhoan Duran", team: "PHI", note: "Dominant, excellent control, contender" },
+  { rank: 4, name: "Josh Hader", team: "HOU", note: "Proven closer, still elite" },
+  { rank: 5, name: "Louis Varland", team: "TOR", note: "Breakout closer, high velocity" },
+  { rank: 6, name: "Mason Montgomery", team: "PIT", note: "Breakout, SP eligibility possible" },
+  { rank: 7, name: "Andrés Muñoz", team: "SEA", note: "High-octane, secure" },
+  { rank: 8, name: "Aroldis Chapman", team: "BOS", note: "Still elite despite age" },
+  { rank: 9, name: "Bryan Baker", team: "TB", note: "2026 saves leader" },
+  { rank: 10, name: "Jacob Latz", team: "TEX", note: "Emerging closer" },
+  { rank: 11, name: "Trevor Megill", team: "MIL", note: "Reliable closer" },
+  { rank: 12, name: "David Bednar", team: "NYY", note: "Accepted QO, solid" },
+  { rank: 13, name: "Edwin Díaz", team: "LAD", note: "High upside, some risk" },
+  { rank: 14, name: "Devin Williams", team: "NYM", note: "Skills remain" },
+  { rank: 15, name: "Robert Suarez", team: "ATL", note: "Linear closer" }
+];
+
+function renderRankings() {
+  const list = document.getElementById('rankList');
+  list.innerHTML = rankings.map(r => `
+    <li>
+      <div class="rank-num">${r.rank}</div>
+      <div>
+        <strong>${r.name}</strong> <span style="color:var(--accent);">${r.team}</span><br>
+        <span style="color:var(--muted);font-size:0.85rem;">${r.note}</span>
+      </div>
+    </li>
+  `).join('');
+}
+
+renderRankings();
+</script>
+</body>
+</html>
